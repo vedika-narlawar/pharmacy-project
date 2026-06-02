@@ -1,0 +1,92 @@
+{
+  "prescriptions": [
+    {
+      "id": "PRX0001",
+      "patient_name": "John Doe",
+      "medicine": "Aspirin",
+      "quantity": 10,
+      "priority": 3,
+      "timestamp": "2025-11-06 10:51:04"
+    },
+    {
+      "id": "PRX0002",
+      "patient_name": "John Doe",
+      "medicine": "Aspirin",
+      "quantity": 2,
+      "priority": 1,
+      "timestamp": "2025-11-06 19:22:38"
+    },
+    {
+      "id": "PRX0003",
+      "patient_name": "Alice Johnson",
+      "medicine": "Aspirin",
+      "quantity": 5,
+      "priority": 3,
+      "timestamp": "2025-11-07 09:39:00"
+    },
+    {
+      "id": "PRX0003",
+      "patient_name": "Michael Brown",
+      "medicine": "Ibuprofen",
+      "quantity": 6,
+      "priority": 2,
+      "timestamp": "2025-11-07 10:00:00"
+    },
+    {
+      "id": "PRX0004",
+      "patient_name": "Sarah Davis",
+      "medicine": "Metformin",
+      "quantity": 15,
+      "priority": 2,
+      "timestamp": "2025-11-07 10:15:00"
+    },
+    {
+      "id": "PRX0005",
+      "patient_name": "Alice Johnson",
+      "medicine": "Cetirizine",
+      "quantity": 5,
+      "priority": 3,
+      "timestamp": "2025-11-07 10:30:00"
+    },
+    {
+      "id": "PRX0006",
+      "patient_name": "Robert Taylor",
+      "medicine": "Omeprazole",
+      "quantity": 7,
+      "priority": 3,
+      "timestamp": "2025-11-07 10:45:00"
+    },
+    {
+      "id": "PRX0007",
+      "patient_name": "Linda Martinez",
+      "medicine": "Atorvastatin",
+      "quantity": 12,
+      "priority": 3,
+      "timestamp": "2025-11-07 11:00:00"
+    },
+    {
+      "id": "PRX0009",
+      "patient_name": "alice die",
+      "medicine": "paracetamol",
+      "quantity": 12,
+      "priority": 1,
+      "timestamp": "2025-11-10 05:19:31"
+    },
+    {
+      "id": "PRX0010",
+      "patient_name": "dev brown",
+      "medicine": "paracetamol",
+      "quantity": 2,
+      "priority": 3,
+      "timestamp": "2025-11-13 07:30:45"
+    },
+    {
+      "id": "PRX0011",
+      "patient_name": "dev bro",
+      "medicine": "cough syrup",
+      "quantity": 2,
+      "priority": 3,
+      "timestamp": "2025-11-13 08:22:34"
+    }
+  ]
+}

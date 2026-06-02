@@ -1,0 +1,11 @@
+{
+  "transactions": [
+    {
+      "id": "TXN0003",
+      "type": "ADD",
+      "medicine": "paracetamol",
+      "quantity": 100,
+      "timestamp": "2025-11-13 12:54:12"
+    }
+  ]
+}

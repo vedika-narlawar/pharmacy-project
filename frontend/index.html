@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hospital Pharmacy Dispenser</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💊 Smart Hospital Pharmacy Dispenser</h1>
+            <p>Intelligent Medicine Management System</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="showTab('dashboard')">Dashboard</button>
+            <button class="tab-btn" onclick="showTab('stock')">Stock Management</button>
+            <button class="tab-btn" onclick="showTab('prescriptions')">Prescriptions</button>
+            <button class="tab-btn" onclick="showTab('transactions')">Transactions</button>
+            <button class="tab-btn" onclick="showTab('delivery')">Delivery Routes</button>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <h2>📊 Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Medicines</h3>
+                    <p class="stat-number" id="total-medicines">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Prescriptions</h3>
+                    <p class="stat-number" id="pending-prescriptions">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Today's Transactions</h3>
+                    <p class="stat-number" id="today-transactions">0</p>
+                </div>
+                <div class="stat-card alert">
+                    <h3>Expiring Soon</h3>
+                    <p class="stat-number" id="expiring-soon">0</p>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h3>🎯 Quick Actions</h3>
+                <p>Use the tabs above to manage your pharmacy:</p>
+                <ul>
+                    <li><strong>Stock Management:</strong> Add, view, and search medicines</li>
+                    <li><strong>Prescriptions:</strong> Add patient prescriptions with priority levels</li>
+                    <li><strong>Delivery Routes:</strong> Configure hospital room connections</li>
+                    <li><strong>Transactions:</strong> View complete operation history</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Note:</strong> Data auto-saves and syncs with the C backend program.</p>
+            </div>
+        </div>
+
+        <!-- Stock Management Tab -->
+        <div id="stock" class="tab-content">
+            <h2>💊 Stock Management</h2>
+            
+            <!-- Add Medicine Form -->
+            <div class="form-card">
+                <h3>➕ Add New Medicine</h3>
+                <form id="add-medicine-form" onsubmit="addMedicine(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Batch ID *</label>
+                            <input type="text" id="batch-id" required placeholder="e.g., MED001">
+                        </div>
+                        <div class="form-group">
+                            <label>Medicine Name *</label>
+                            <input type="text" id="medicine-name" required placeholder="e.g., Paracetamol">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Quantity *</label>
+                            <input type="number" id="quantity" required min="1" placeholder="e.g., 500">
+                        </div>
+                        <div class="form-group">
+                            <label>Expiry Date *</label>
+                            <input type="date" id="expiry-date" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Medicine</button>
+                </form>
+            </div>
+
+            <!-- Stock Table -->
+            <div class="action-bar">
+                <input type="text" id="search-stock" placeholder="🔍 Search medicines..." onkeyup="searchStock()">
+                <button onclick="refreshData()" class="btn-secondary">🔄 Refresh</button>
+            </div>
+            <div class="table-container">
+                <table id="stock-table">
+                    <thead>
+                        <tr>
+                            <th>Batch ID</th>
+                            <th>Medicine Name</th>
+                            <th>Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stock-tbody">
+                        <tr>
+                            <td colspan="5" class="no-data">Loading medicines...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Prescriptions Tab -->
+        <div id="prescriptions" class="tab-content">
+            <h2>📝 Prescription Management</h2>
+            
+            <!-- Add Prescription Form -->
+            <div class="form-card">
+                <h3>➕ Add New Prescription</h3>
+                <form id="add-prescription-form" onsubmit="addPrescription(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Patient Name *</label>
+                            <input type="text" id="patient-name" required placeholder="e.g., John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Medicine Name *</label>
+                            <input type="text" id="prx-medicine" required placeholder="e.g., Paracetamol">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Quantity *</label>
+                            <input type="number" id="prx-quantity" required min="1" placeholder="e.g., 10">
+                        </div>
+                        <div class="form-group">
+                            <label>Priority *</label>
+                            <select id="priority" required>
+                                <option value="1">🚨 Emergency</option>
+                                <option value="2">⚠️ Urgent</option>
+                                <option value="3" selected>✅ Normal</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Prescription</button>
+                </form>
+            </div>
+
+            <div class="action-bar">
+                <button onclick="refreshData()" class="btn-secondary">🔄 Refresh Queues</button>
+            </div>
+            
+            <h3>🚨 Emergency & Urgent Queue</h3>
+            <div class="table-container">
+                <table id="emergency-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient Name</th>
+                            <th>Medicine</th>
+                            <th>Quantity</th>
+                            <th>Priority</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="emergency-tbody">
+                        <tr>
+                            <td colspan="6" class="no-data">No emergency prescriptions</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 style="margin-top: 30px;">📋 Normal Queue</h3>
+            <div class="table-container">
+                <table id="normal-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient Name</th>
+                            <th>Medicine</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="normal-tbody">
+                        <tr>
+                            <td colspan="4" class="no-data">No normal prescriptions</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Transactions Tab -->
+        <div id="transactions" class="tab-content">
+            <h2>📜 Transaction History</h2>
+            <div class="action-bar">
+                <button onclick="refreshData()" class="btn-secondary">🔄 Refresh</button>
+            </div>
+            <div class="table-container">
+                <table id="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>Medicine</th>
+                            <th>Quantity</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-tbody">
+                        <tr>
+                            <td colspan="5" class="no-data">Loading transactions...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Delivery Routes Tab -->
+        <div id="delivery" class="tab-content">
+            <h2>🗺️ Delivery Route Network</h2>
+            
+            <!-- Add Room Form -->
+            <div class="form-card">
+                <h3>➕ Add Hospital Room</h3>
+                <form id="add-room-form" onsubmit="addRoom(event)">
+                    <div class="form-group">
+                        <label>Room Name *</label>
+                        <input type="text" id="room-name" required placeholder="e.g., ICU, Ward A, Emergency">
+                    </div>
+                    <button type="submit" class="btn-primary">Add Room</button>
+                </form>
+            </div>
+
+            <!-- Add Connection Form -->
+            <div class="form-card">
+                <h3>🔗 Add Room Connection</h3>
+                <form id="add-connection-form" onsubmit="addConnection(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>From Room *</label>
+                            <input type="text" id="from-room" required placeholder="e.g., Pharmacy">
+                        </div>
+                        <div class="form-group">
+                            <label>To Room *</label>
+                            <input type="text" id="to-room" required placeholder="e.g., ICU">
+                        </div>
+                        <div class="form-group">
+                            <label>Distance (units) *</label>
+                            <input type="number" id="distance" required min="1" placeholder="e.g., 50">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Connection</button>
+                </form>
+            </div>
+
+            <!-- Graph Display -->
+            <div class="graph-display">
+                <h3>📍 Current Network</h3>
+                <div id="rooms-list" class="rooms-container">
+                    <p class="no-data">No rooms added yet</p>
+                </div>
+                <div id="connections-list" class="connections-container">
+                    <h4>Connections:</h4>
+                    <p class="no-data">No connections added yet</p>
+                </div>
+            </div>
+
+            <!-- Shortest Path Finder -->
+            <div class="form-card">
+                <h3>🚀 Find Shortest Path</h3>
+                <form id="find-path-form" onsubmit="findShortestPath(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>From Room *</label>
+                            <input type="text" id="path-from" required placeholder="e.g., Pharmacy">
+                        </div>
+                        <div class="form-group">
+                            <label>To Room *</label>
+                            <input type="text" id="path-to" required placeholder="e.g., ICU">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Calculate Route</button>
+                </form>
+                <div id="path-result" class="path-result"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Smart Hospital Pharmacy Dispenser | DSA Project 2025</p>
+            <p>Using: HashMap • Priority Queue • Min-Heap • Queue • Linked List • BST • Graph • Stack • Sorting • Searching</p>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

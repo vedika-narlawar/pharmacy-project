@@ -1,0 +1,64 @@
+{
+  "medicines": [
+    {
+      "batch_id": "WEB001",
+      "name": "Aspirin",
+      "quantity": 300,
+      "expiry_date": "2025-11-20"
+    },
+    {
+      "batch_id": "MED002",
+      "name": "Ibuprofen",
+      "quantity": 300,
+      "expiry_date": "2025-12-18"
+    },
+    {
+      "batch_id": "MED004",
+      "name": "Amoxicillin",
+      "quantity": 200,
+      "expiry_date": "2025-11-15"
+    },
+    {
+      "batch_id": "MED005",
+      "name": "Cetirizine",
+      "quantity": 350,
+      "expiry_date": "2027-03-20"
+    },
+    {
+      "batch_id": "MED006",
+      "name": "Omeprazole",
+      "quantity": 150,
+      "expiry_date": "2026-08-15"
+    },
+    {
+      "batch_id": "MED007",
+      "name": "Metformin",
+      "quantity": 450,
+      "expiry_date": "2026-11-22"
+    },
+    {
+      "batch_id": "MED008",
+      "name": "Atorvastatin",
+      "quantity": 280,
+      "expiry_date": "2025-10-10"
+    },
+    {
+      "batch_id": "MED003",
+      "name": "crocin",
+      "quantity": 200,
+      "expiry_date": "2026-01-21"
+    },
+    {
+      "batch_id": "MED009",
+      "name": "Paracetamol",
+      "quantity": 200,
+      "expiry_date": "2026-06-13"
+    },
+    {
+      "batch_id": "MED0010",
+      "name": "cough syrup",
+      "quantity": 200,
+      "expiry_date": "2025-12-27"
+    }
+  ]
+}

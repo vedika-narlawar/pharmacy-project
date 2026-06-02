@@ -1,0 +1,28 @@
+{
+  "medicines": [
+    {
+      "batch_id": "MED002",
+      "name": "Ibuprofen",
+      "quantity": 300,
+      "expiry_date": "2025-12-18"
+    },
+    {
+      "batch_id": "MED004",
+      "name": "Amoxicillin",
+      "quantity": 200,
+      "expiry_date": "2027-03-20"
+    },
+    {
+      "batch_id": "WEB001",
+      "name": "Aspirin",
+      "quantity": 300,
+      "expiry_date": "2025-11-20"
+    },
+    {
+      "batch_id": "M001",
+      "name": "paracetamol",
+      "quantity": 100,
+      "expiry_date": "2026-12-03"
+    }
+  ]
+}

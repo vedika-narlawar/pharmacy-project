@@ -1,0 +1,109 @@
+{
+  "transactions": [
+    {
+      "id": "TXN0015",
+      "type": "ADD",
+      "medicine": "cough syrup",
+      "quantity": 200,
+      "timestamp": "2025-11-13 08:21:35"
+    },
+    {
+      "id": "TXN0014",
+      "type": "ADD",
+      "medicine": "Paracetamol",
+      "quantity": 200,
+      "timestamp": "2025-11-13 07:28:50"
+    },
+    {
+      "id": "TXN0013",
+      "type": "ADD",
+      "medicine": "crocin",
+      "quantity": 200,
+      "timestamp": "2025-11-10 05:19:02"
+    },
+    {
+      "id": "TXN0001",
+      "type": "ADD",
+      "medicine": "Ibuprofen",
+      "quantity": 300,
+      "timestamp": "2025-11-07 09:38:03"
+    },
+    {
+      "id": "TXN0002",
+      "type": "ADD",
+      "medicine": "Ibuprofen",
+      "quantity": 300,
+      "timestamp": "2025-11-07 08:05:00"
+    },
+    {
+      "id": "TXN0003",
+      "type": "ADD",
+      "medicine": "Aspirin",
+      "quantity": 400,
+      "timestamp": "2025-11-07 08:10:00"
+    },
+    {
+      "id": "TXN0004",
+      "type": "ADD",
+      "medicine": "Amoxicillin",
+      "quantity": 200,
+      "timestamp": "2025-11-07 08:15:00"
+    },
+    {
+      "id": "TXN0005",
+      "type": "ADD",
+      "medicine": "Cetirizine",
+      "quantity": 350,
+      "timestamp": "2025-11-07 08:20:00"
+    },
+    {
+      "id": "TXN0006",
+      "type": "DISPENSE",
+      "medicine": "Paracetamol",
+      "quantity": 10,
+      "timestamp": "2025-11-07 09:20:00"
+    },
+    {
+      "id": "TXN0007",
+      "type": "DISPENSE",
+      "medicine": "Aspirin",
+      "quantity": 8,
+      "timestamp": "2025-11-07 09:35:00"
+    },
+    {
+      "id": "TXN0008",
+      "type": "UPDATE",
+      "medicine": "Ibuprofen",
+      "quantity": 50,
+      "timestamp": "2025-11-07 10:05:00"
+    },
+    {
+      "id": "TXN0009",
+      "type": "ADD",
+      "medicine": "Omeprazole",
+      "quantity": 150,
+      "timestamp": "2025-11-07 10:30:00"
+    },
+    {
+      "id": "TXN0010",
+      "type": "ADD",
+      "medicine": "Metformin",
+      "quantity": 450,
+      "timestamp": "2025-11-07 10:45:00"
+    },
+    {
+      "id": "TXN0011",
+      "type": "DISPENSE",
+      "medicine": "Cetirizine",
+      "quantity": 5,
+      "timestamp": "2025-11-07 11:00:00"
+    },
+    {
+      "id": "TXN0012",
+      "type": "ADD",
+      "medicine": "Atorvastatin",
+      "quantity": 280,
+      "timestamp": "2025-11-07 11:15:00"
+    }
+  ]
+}

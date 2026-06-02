@@ -1,0 +1,75 @@
+{
+ 
+  "rooms": [
+    "Pharmacy",
+    "ICU",
+    "Emergency",
+    "Ward A",
+    "Ward B",
+    "Ward C",
+    "Surgery",
+    "Reception"
+  ],
+  "connections": [
+    {
+      "from": "Pharmacy",
+      "to": "ICU",
+      "weight": 50
+    },
+    {
+      "from": "Pharmacy",
+      "to": "Ward A",
+      "weight": 30
+    },
+    {
+      "from": "Pharmacy",
+      "to": "Reception",
+      "weight": 20
+    },
+    {
+      "from": "ICU",
+      "to": "Emergency",
+      "weight": 20
+    },
+    {
+      "from": "ICU",
+      "to": "Surgery",
+      "weight": 40
+    },
+    {
+      "from": "ICU",
+      "to": "Ward A",
+      "weight": 45
+    },
+    {
+      "from": "Emergency",
+      "to": "Reception",
+      "weight": 25
+    },
+    {
+      "from": "Ward A",
+      "to": "Ward B",
+      "weight": 15
+    },
+    {
+      "from": "Ward B",
+      "to": "Ward C",
+      "weight": 15
+    },
+    {
+      "from": "Ward A",
+      "to": "Surgery",
+      "weight": 35
+    },
+    {
+      "from": "Surgery",
+      "to": "Emergency",
+      "weight": 30
+    },
+    {
+      "from": "Reception",
+      "to": "Ward A",
+      "weight": 40
+    }
+  ]
+}
